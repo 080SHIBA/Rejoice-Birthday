@@ -3,40 +3,121 @@
 <head>
   <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content="A birthday card, a guestbook, and a little corner of the internet to celebrate." />
-  <title>Precious Birthday</title><link rel="stylesheet" href="/styles.css" /><link rel="stylesheet" href="overrides.css" />
+  <title>Rejoice Birthday</title>
+  <script>
+(function(){try{var p=new URLSearchParams(location.search);var force=p.get('intro')==='1'||location.hash==='#intro';var done=sessionStorage.getItem('birthdayOnboardingComplete')==='v1';if(force||!done){document.documentElement.classList.add('intro-pending');window.__birthdayIntroBoot={shouldShow:true,force:!!force};}else{window.__birthdayIntroBoot={shouldShow:false,force:!!force};}}catch(e){document.documentElement.classList.add('intro-pending');window.__birthdayIntroBoot={shouldShow:true,force:false,error:true};}})();
+  </script>
+  <style>#birthdayOnboarding{display:none}html.intro-pending #birthdayOnboarding{display:grid;position:fixed;inset:0;z-index:9999;background:#8854D0}html.intro-pending body,html.intro-active body{overflow:hidden}</style>
+  <link rel="stylesheet" href="onboarding.css" />
+  <link rel="stylesheet" href="/styles.css" /><link rel="stylesheet" href="overrides.css" />
 </head>
 <body>
   <div class="ambient-gradient" aria-hidden="true"></div><div class="confetti-layer" aria-hidden="true"></div><div class="particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="balloons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <main>
+
+  <div id="birthdayOnboarding" class="onboarding" role="dialog" aria-modal="true" aria-label="Birthday introduction" aria-hidden="true">
+    <div class="ob-backdrop" aria-hidden="true">
+      <div class="ob-glow ob-glow-a"></div><div class="ob-glow ob-glow-b"></div>
+      <div class="ob-balloon b1"></div><div class="ob-balloon b2"></div><div class="ob-balloon b3"></div><div class="ob-balloon b4"></div><div class="ob-balloon b5"></div>
+      <div class="ob-confetti" id="obConfetti"></div>
+    </div>
+    <button id="skipOnboarding" class="ob-skip" type="button">Skip intro</button>
+    <div class="ob-stage">
+      <section class="ob-scene" data-scene="greeting">
+        <p class="ob-kicker">A little birthday moment</p>
+        <h1 class="ob-greeting" id="obGreeting" aria-label="Happy Birthday">Happy Birthday</h1>
+        <p class="ob-name" id="obName">Rejoice</p>
+      </section>
+      <section class="ob-scene" data-scene="intro">
+        <p class="ob-kicker">Just for you</p>
+        <p class="ob-intro-line" id="obIntroLine"></p>
+      </section>
+      <section class="ob-scene" data-scene="chatbox">
+        <p class="ob-kicker">A little message</p>
+        <div class="ob-chat">
+          <div class="ob-chat-row">
+            <div class="ob-avatar"><img id="obAvatar" src="/nomy-birthday.jpg" alt="Celebrant portrait" /></div>
+            <div class="ob-bubble"><p id="obChatText"></p></div>
+          </div>
+          <p class="ob-little-note" id="obLittleNote"></p>
+        </div>
+      </section>
+      <section class="ob-scene" data-scene="ideas">
+        <p class="ob-kicker">Birthday ideas</p>
+        <ul class="ob-ideas" id="obIdeas"></ul>
+      </section>
+      <section class="ob-scene" data-scene="highlights">
+        <p class="ob-kicker">Special wishes</p>
+        <p class="ob-wish" id="obWish"></p>
+      </section>
+      <section class="ob-scene" data-scene="smiley">
+        <p class="ob-kicker">Keep smiling</p>
+        <svg class="ob-smiley" id="obSmiley" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="face" cx="60" cy="60" r="46" />
+          <circle class="eye" cx="43" cy="48" r="5" />
+          <circle class="eye" cx="77" cy="48" r="5" />
+          <path class="mouth" d="M40 72 C48 86 72 86 80 72" />
+        </svg>
+        <p class="ob-name" id="obSmileyName">Rejoice</p>
+      </section>
+      <section class="ob-scene" data-scene="portrait">
+        <p class="ob-kicker">The celebrant</p>
+        <div class="ob-portrait-wrap">
+          <div class="ob-hat" id="obHat" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <polygon class="hat-body" points="60,8 100,92 20,92" />
+              <rect class="hat-brim" x="14" y="86" width="92" height="16" rx="8" />
+              <circle class="hat-pom" cx="60" cy="10" r="10" />
+            </svg>
+          </div>
+          <div class="ob-portrait-ring" aria-hidden="true"></div>
+          <img class="ob-portrait" id="obPortrait" src="/nomy-birthday.jpg" alt="Portrait of the celebrant" />
+        </div>
+        <p class="ob-name" id="obPortraitName">Rejoice</p>
+      </section>
+      <section class="ob-scene" data-scene="title">
+        <p class="ob-kicker">Let's celebrate</p>
+        <h2 class="ob-title" id="obTitle" aria-label="Happy Birthday">HAPPY BIRTHDAY</h2>
+        <p class="ob-name" id="obTitleName">Rejoice</p>
+      </section>
+      <section class="ob-scene ob-scene--final" data-scene="final">
+        <p class="ob-kicker">Welcome</p>
+        <h2 class="ob-greeting" id="obFinalTitle">Happy Birthday</h2>
+        <p class="ob-final-msg" id="obFinalMessage"></p>
+        <button id="enterWebsite" class="button ob-enter" type="button">Enter Website <span aria-hidden="true">&rarr;</span></button>
+      </section>
+    </div>
+    <div class="ob-progress" aria-hidden="true" id="obProgress">
+      <span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span><span class="ob-dot"></span>
+    </div>
+    <p class="ob-sr" id="obSrStatus" aria-live="polite"></p>
+  </div>
+
+  <main id="mainSite">
     <section class="hero" id="home">
-      <div class="hero-photo"><img src="precious-portrait.png" alt="Portrait of Precious" /><span class="script-mark">celebrate my day</span><div class="cake-scene" aria-hidden="true"><span class="candle-flame"></span><span class="candle"></span><span class="cake-top"></span><span class="cake-base"></span><span class="cake-plate"></span></div><a class="download-photo" href="precious-portrait.png" download="precious-portrait.png" aria-label="Download my photo">↓ Download photo</a></div>
+      <div class="hero-photo"><img src="/nomy-birthday.jpg" alt="Portrait of Rejoice" /><span class="script-mark">celebrate my day</span><div class="cake-scene" aria-hidden="true"><span class="candle-flame"></span><span class="candle"></span><span class="cake-top"></span><span class="cake-base"></span><span class="cake-plate"></span></div><a class="download-photo" href="/nomy-birthday.jpg" download="rejoice-portrait.jpg" aria-label="Download my photo">Download photo</a></div>
       <div class="hero-copy">
-        <nav><div class="nav-links"><a href="#home">Home</a><a href="portfolio.html">Portfolio</a><a href="#gift">Gift</a><a href="#moments">Gallery</a><a href="#guestbook">Birthday Wishes</a></div><button class="icon-button" id="musicToggle" type="button" aria-label="Pause background music" title="Pause background music">♫</button></nav>
-        <div class="hero-content"><p class="eyebrow">September 26 · save the date</p><h1>One more trip<br>around the sun.</h1><p class="intro">Come celebrate the stories, the snapshots, and the little things that made this year mine.</p><a class="button" href="#guestbook">Sign my birthday card <span>↓</span></a></div>
-        <div class="countdown" aria-label="Countdown to September 26"><div><b id="days">00</b><span>days</span></div><div><b id="hours">00</b><span>hours</span></div><div><b id="minutes">00</b><span>mins</span></div><div><b id="seconds">00</b><span>secs</span></div></div>
+        <nav><div class="nav-links"><a href="#home">Home</a><a href="#gift">Gift</a><a href="#guestbook">Birthday Wishes</a></div><button class="icon-button" id="musicToggle" type="button" aria-label="Pause background music" title="Pause background music">Music</button></nav>
+        <div class="hero-content"><p class="eyebrow">December 13 - save the date</p><h1>One more trip<br>around the sun.</h1><p class="intro">Come celebrate the stories, the snapshots, and the little things that made this year mine.</p><a class="button" href="#guestbook">Sign my birthday card <span>&rarr;</span></a></div>
+        <div class="countdown" aria-label="Countdown to December 13"><div><b id="days">00</b><span>days</span></div><div><b id="hours">00</b><span>hours</span></div><div><b id="minutes">00</b><span>mins</span></div><div><b id="seconds">00</b><span>secs</span></div></div>
       </div>
     </section>
 
-    <section class="message section"><p class="eyebrow">a note from me</p><blockquote>“Growing older is a privilege. Growing kinder is the point.”</blockquote><p>Thank you for making ordinary days feel like a celebration. I’m carrying your laughter, your advice, and every shared moment into the year ahead.</p></section>
+    <section class="message section"><p class="eyebrow">a note from me</p><blockquote>"Growing older is a privilege. Growing kinder is the point."</blockquote><p>Thank you for making ordinary days feel like a celebration. I'm carrying your laughter, your advice, and every shared moment into the year ahead.</p></section>
 
-    <section class="about section" id="about"><div class="about-photo"><img src="about-precious.png" alt="Portrait of Precious" /></div><div><p class="eyebrow">a little about me</p><h2>Hi, I’m Precious.</h2><p>I’m passionate about creating digital experiences, designing intuitive products, and turning ideas into engaging solutions.</p><p>As I celebrate another year of life, I’d love for you to leave a birthday message and explore some of the work I’ve been building.</p><p class="quote">“Collect moments, not things.”</p></div></section>
+    <section class="about section" id="about"><div class="about-photo"><img src="/about-nomy.jpeg" alt="Portrait of Rejoice" /></div><div><p class="eyebrow">a little about me</p><h2>Hi, I'm Rejoice.</h2><p>Hey there! 👋 I'm a Nurse with a heart for caring and a mind full of business ideas. 🩺💼</p><p>When I'm not busy making a difference in people's lives, you'll probably find me exploring new opportunities, building dreams, and turning ideas into reality. I'm passionate about healthcare, business, personal growth, and everything that makes life exciting.</p><p>A little bit of compassion, a little bit of ambition, and a whole lot of personality. That's me❤️</p><p class="quote">"Collect moments, not things."</p></div><div class="about-gallery" aria-label="More photos of Rejoice"><figure><img src="/about-photo-1.jpg" alt="Rejoice in her nursing uniform" loading="lazy" /><figcaption><a class="button" href="/about-photo-1.jpg" download="Rejoice-nursing-photo.jpg">Download photo</a></figcaption></figure><figure><img src="/about-photo-2.jpg" alt="Rejoice smiling in a bright yellow outfit" loading="lazy" /><figcaption><a class="button" href="/about-photo-2.jpg" download="Rejoice-yellow-outfit-photo.jpg">Download photo</a></figcaption></figure><figure><img src="/about-photo-3.jpg" alt="Rejoice relaxing under purple lights" loading="lazy" /><figcaption><a class="button" href="/about-photo-3.jpg" download="Rejoice-purple-lights-photo.jpg">Download photo</a></figcaption></figure></div></section>
 
-    <section class="timeline section" id="timeline"><div class="timeline-intro"><p class="eyebrow">the story so far</p><h2>A few chapters<br>worth celebrating.</h2></div><ol class="timeline-list"><li><time>200*</time><p>Born</p></li><li><time>2013</time><p>Sec School.</p></li><li><time>2019</time><p>Finished Sec Sch</p></li><li><time>2020</time><p>University</p></li><li><time>2024</time><p>Finished University</p></li><li><time>2025</time><p>Started Building Products</p></li><li class="timeline-now"><time>2026</time><p>Celebrating Another Amazing Year 🎉</p></li></ol></section>
+    <section class="timeline section" id="timeline"><div class="timeline-intro"><p class="eyebrow">the story so far</p><h2>A few chapters<br>worth celebrating.</h2></div><ol class="timeline-list"><li><time>200*</time><p>Born</p></li><li><time>2013</time><p>Secondary school.</p></li><li><time>2019</time><p>Finished secondary school.</p></li><li><time>2020</time><p>University.</p></li><li><time>2024</time><p>Finished university.</p></li><li><time>2025</time><p>Landed my first professional job.</p></li><li class="timeline-now"><time>2026</time><p>Celebrating another amazing year.</p></li></ol></section>
 
-    <section class="moments section memories-bento" id="moments"><div class="section-head"><div><p class="eyebrow">private memories</p><h2>Moments from the year</h2></div><p class="bento-note">Thirteen memories, held close for people with the passcode.</p></div><div class="gallery-gate" id="galleryGate"><div class="gate-lock" aria-hidden="true">⌁</div><p class="eyebrow">gallery locked</p><h3>Enter the passcode<br>to see the memories.</h3><p class="gallery-hint">Tap on the passcode tab to see passcode.</p><form id="galleryForm"><label><span>Passcode</span><input id="galleryPasscode" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="8" required aria-describedby="galleryError" placeholder="••••••••" /></label><button class="button" type="submit">Unlock gallery <span>↗</span></button><p class="gallery-error" id="galleryError" aria-live="polite"></p></form></div><div class="bento-grid" id="bentoGrid" hidden></div></section>
+    <section class="guestbook section" id="guestbook"><div class="guest-intro"><p class="eyebrow">open guestbook</p><h2>Leave a little joy<br>on my wall.</h2><p>Say it your way - a sentence, a memory, or a voice note. Everyone who visits can read the love.</p><div class="wish-total"><b id="wishTotal">0</b><span>wishes received</span></div><button class="text-button" id="enableNotificationsButton" type="button">Enable browser notifications</button></div><div class="card sign-card"><div class="conversation" id="conversation"><p class="bot-line">Hey, you made it! What should I call you?</p></div><form id="wishForm"><label><span>Your name</span><input id="nameInput" required maxlength="40" placeholder="Your name" /></label><label><span>Your birthday wish</span><textarea id="wishInput" required maxlength="280" placeholder="Write something that makes me smile..."></textarea></label><div class="form-bottom"><button type="button" class="voice-button" id="recordButton" aria-pressed="false">Add a voice note</button><button class="button" type="submit">Add to card <span>&rarr;</span></button></div><audio id="voicePreview" controls hidden></audio></form></div></section>
+    <section class="gift section" id="gift"><div class="gift-copy"><p class="eyebrow">a little extra love</p><h2>Buy me a<br>birthday gift.</h2><p>Your wishes mean a lot to me. If you'd like to celebrate with me, choose a little birthday treat below.</p></div><div class="gift-tiers"><a class="gift-tier" href="gift.html?tier=coffee"><span class="gift-icon">&#9749;</span><span><b>Buy me a coffee</b><small>&#8358;5,000</small></span><i>&rarr;</i></a><a class="gift-tier" href="gift.html?tier=lunch"><span class="gift-icon">&#127869;</span><span><b>Buy me lunch</b><small>&#8358;10,000</small></span><i>&rarr;</i></a><a class="gift-tier" href="gift.html?tier=cake"><span class="gift-icon">&#127874;</span><span><b>Birthday cake contribution</b><small>&#8358;15,000</small></span><i>&rarr;</i></a><a class="gift-tier" href="gift.html?tier=surprise"><span class="gift-icon">&#129312;</span><span><b>Surprise me</b><small>Surprise me hugely!</small></span><i>&rarr;</i></a></div></section>
 
-    <section class="guestbook section" id="guestbook"><div class="guest-intro"><p class="eyebrow">open guestbook</p><h2>Leave a little joy<br>on my wall.</h2><p>Say it your way — a sentence, a memory, or a voice note. Everyone who visits can read the love.</p><div class="wish-total"><b id="wishTotal">0</b><span>wishes received</span></div><button class="text-button" id="enableNotificationsButton" type="button">Enable browser notifications</button></div><div class="card sign-card"><div class="conversation" id="conversation"><p class="bot-line">Hey, you made it! What should I call you?</p></div><form id="wishForm"><label><span>Your name</span><input id="nameInput" required maxlength="40" placeholder="Your name" /></label><label><span>Your birthday wish</span><textarea id="wishInput" required maxlength="280" placeholder="Write something that makes me smile…"></textarea></label><div class="form-bottom"><button type="button" class="voice-button" id="recordButton" aria-pressed="false">◉ Add a voice note</button><button class="button" type="submit">Add to card <span>↗</span></button></div><audio id="voicePreview" controls hidden></audio></form></div></section>
-    <section class="gift section" id="gift"><div class="gift-copy"><p class="eyebrow">a little extra love</p><h2>Buy me a<br>birthday gift.</h2><p>Your wishes mean a lot to me. If you'd like to celebrate with me, choose a little birthday treat below.</p></div><div class="gift-tiers"><a class="gift-tier" href="gift.html?tier=coffee"><span class="gift-icon">☕</span><span><b>Buy me a coffee</b><small>₦2,000</small></span><i>↗</i></a><a class="gift-tier" href="gift.html?tier=lunch"><span class="gift-icon">🍕</span><span><b>Buy me lunch</b><small>₦5,000</small></span><i>↗</i></a><a class="gift-tier" href="gift.html?tier=cake"><span class="gift-icon">🎂</span><span><b>Birthday cake contribution</b><small>₦10,000</small></span><i>↗</i></a><a class="gift-tier" href="gift.html?tier=surprise"><span class="gift-icon">🎉</span><span><b>Surprise me</b><small>Any amount</small></span><i>↗</i></a></div></section>
-
-    <section class="wall section"><div class="section-head"><div><p class="eyebrow">from my favorite people</p><h2>Birthday messages <span class="message-count">(<span id="wishMessageTotal">0</span>)</span></h2></div><button class="text-button" id="celebrateButton">Throw confetti ↗</button></div><div class="wish-wall" id="wishWall" aria-live="polite"><article class="wish-card"><div class="wish-card-top"><span class="wish-initial">J</span><span class="wish-name">James</span><time>just now</time></div><p class="wish-text">May your year be filled with joy.</p></article><article class="wish-card"><div class="wish-card-top"><span class="wish-initial">M</span><span class="wish-name">Michael</span><time>just now</time></div><p class="wish-text">Keep inspiring people.</p></article></div><div class="wish-sentinel" id="wishSentinel" aria-hidden="true"></div></section>
+    <section class="wall section"><div class="section-head"><div><p class="eyebrow">from my favorite people</p><h2>Birthday messages <span class="message-count">(<span id="wishMessageTotal">0</span>)</span></h2></div><button class="text-button" id="celebrateButton">Throw confetti</button></div><div class="wish-wall" id="wishWall" aria-live="polite"><article class="wish-card"><div class="wish-card-top"><span class="wish-initial">J</span><span class="wish-name">James</span><time>just now</time></div><p class="wish-text">May your year be filled with joy.</p></article><article class="wish-card"><div class="wish-card-top"><span class="wish-initial">M</span><span class="wish-name">Michael</span><time>just now</time></div><p class="wish-text">Keep inspiring people.</p></article></div><div class="wish-sentinel" id="wishSentinel" aria-hidden="true"></div></section>
   </main>
-  <footer><p>Made with ❤️ by Precious</p><div class="footer-links"><span>🎂 Birthday 2026</span><a href="portfolio.html">👨‍💻 Portfolio</a><a href="portfolio.html#resume">📄 Resume</a><a href="mailto:preciousoparaugo2002@gmail.com">📧 Contact</a></div></footer>
-  <dialog class="exit-prompt" id="exitPrompt" aria-labelledby="exitPromptTitle"><div><p class="prompt-mark" aria-hidden="true">🎂</p><h2 id="exitPromptTitle">My boss, before you unlock my throwback, you no go like gift me first 😎🙃☺️.</h2><p>I appreciate your kindness.</p><div class="prompt-actions"><a class="button" href="#gift">See gifts <span>↗</span></a><button class="text-button" id="stayOnPage" type="button">Go on to see passcode</button></div><div class="passcode-reveal" id="passcodeReveal" hidden aria-live="polite"><span class="passcode-label">Passcode</span><div class="passcode-copy-wrap"><span class="passcode-value" id="passcodeValue">15091974</span><button class="passcode-copy" id="copyPasscodeFromPrompt" type="button" aria-label="Copy passcode">⧉</button></div></div></div></dialog>
-  <dialog class="gallery-viewer" id="galleryViewer" aria-labelledby="galleryViewerCaption"><button class="gallery-close" id="closeGalleryViewer" type="button" aria-label="Close photo viewer">×</button><figure><img id="galleryViewerImage" src="" alt="" /><figcaption id="galleryViewerCaption"></figcaption></figure></dialog>
-  <dialog class="gift-prompt" id="giftPrompt" aria-labelledby="giftPromptTitle"><div><p class="prompt-mark" aria-hidden="true">🎉</p><h2 id="giftPromptTitle">Thank you for your birthday message!</h2><p>Would you like to send a small birthday gift?</p><div class="prompt-actions"><a class="button" href="gift.html">Send a gift <span>↗</span></a><button class="text-button" id="dismissGiftPrompt" type="button">Maybe later</button></div></div></dialog>
-  <template id="wishTemplate"><article class="wish-card"><div class="wish-card-top"><span class="wish-initial"></span><span class="wish-name"></span><time>just now</time></div><p class="wish-text"></p><div class="wish-comments"><p class="wish-comments-title">Comments</p><ul class="wish-comments-list"></ul></div><form class="wish-comment-form" autocomplete="off"><input class="wish-comment-input" type="text" maxlength="160" placeholder="Leave a comment…" aria-label="Leave a comment" /><button class="comment-submit" type="submit">Comment</button></form><audio class="wish-audio" controls hidden></audio><button class="heart-button" type="button" aria-label="React with a heart"><span aria-hidden="true">♥</span> <b class="heart-count">0</b></button></article></template>
-  <template id="galleryTemplate"><figure class="bento-tile bento-tile--hero"><img src="gallery/baby.png" alt="Precious as a baby with his mother" /><figcaption>Baby days.</figcaption></figure><figure class="bento-tile bento-tile--tall"><img src="gallery/baptism.png" alt="A baptism memory with family" /><figcaption>Baptism.</figcaption></figure><figure class="bento-tile"><img src="gallery/mummy-daddy.png" alt="Portrait of Precious's parents" /><figcaption>Mummy &amp; Daddy.</figcaption></figure><figure class="bento-tile"><img src="gallery/first-graduation.jpg" alt="Precious in graduation robes as a child" /><figcaption>First graduation.</figcaption></figure><figure class="bento-tile bento-tile--wide"><img src="gallery/graduation-together.jpg" alt="Precious and his brother in graduation robes" /><figcaption>my brother and I.</figcaption></figure><figure class="bento-tile"><img src="gallery/future-investor.jpg" alt="Precious as a future investor" /><figcaption>Future investor.</figcaption></figure><figure class="bento-tile"><img src="gallery/fresh-boy-that-year.jpg" alt="Precious as a fresh boy that year" /><figcaption>Fresh boy that year.</figcaption></figure><figure class="bento-tile bento-tile--tall"><img src="gallery/me-and-my-mum.jpg" alt="Precious with his mum" /><figcaption>Me and my mum.</figcaption></figure><figure class="bento-tile bento-tile--wide"><img src="gallery/2024-sign-out.jpg" alt="Precious during sign out in 2024" /><figcaption>2024 sign out.</figcaption></figure><figure class="bento-tile bento-tile--tall"><img src="gallery/nneoma.png" alt="Precious with Nneoma outdoors" /><figcaption>Nneoma &amp; me.</figcaption></figure><figure class="bento-tile"><img src="gallery/blue-look.jpg" alt="Precious wearing a blue outfit outdoors" /><figcaption>Blue days.</figcaption></figure><figure class="bento-tile"><img src="gallery/friends.jpg" alt="Precious with friends outdoors" /><figcaption>Good people, good memories.</figcaption></figure><figure class="bento-tile bento-tile--wide"><img src="gallery/white-look.jpg" alt="Precious wearing white outdoors" /><figcaption>Bright mood.</figcaption></figure></template>
-  <audio id="backgroundMusic" src="/tanko.mp3" loop preload="auto" playsinline></audio>
+  <footer><p>Made with love by Rejoice</p><div class="footer-links"><span>Birthday 2026</span><a href="?intro=1" id="replayIntro">Replay intro</a><a href="mailto:preciousoparaugo2002@gmail.com">Contact</a></div></footer>
+  <dialog class="gift-prompt" id="giftPrompt" aria-labelledby="giftPromptTitle"><div><p class="prompt-mark" aria-hidden="true">&#127873;</p><h2 id="giftPromptTitle">Thank you for your birthday message!</h2><p>Would you like to send a small birthday gift?</p><div class="prompt-actions"><a class="button" href="gift.html">Send a gift <span>&rarr;</span></a><button class="text-button" id="dismissGiftPrompt" type="button">Maybe later</button></div></div></dialog>
+  <template id="wishTemplate"><article class="wish-card"><div class="wish-card-top"><span class="wish-initial"></span><span class="wish-name"></span><time>just now</time></div><p class="wish-text"></p><div class="wish-comments"><p class="wish-comments-title">Comments</p><ul class="wish-comments-list"></ul></div><form class="wish-comment-form" autocomplete="off"><input class="wish-comment-input" type="text" maxlength="160" placeholder="Leave a comment..." aria-label="Leave a comment" /><button class="comment-submit" type="submit">Comment</button></form><audio class="wish-audio" controls hidden></audio><button class="heart-button" type="button" aria-label="React with a heart"><span aria-hidden="true">&#9829;</span> <b class="heart-count">0</b></button></article></template>
+  <audio id="backgroundMusic" src="/emma-e-ti-tobi-to.mp3" loop preload="auto" playsinline></audio>
+  <script type="module" src="onboarding.js"></script>
   <script type="module" src="music.js"></script>
   <script type="module" src="script.js"></script>
 </body></html>

@@ -7,10 +7,6 @@ let offset = 0, hasMore = true, loadingWishes = false, voiceBlob = null, recorde
 const visitorId = localStorage.getItem('birthdayVisitorId') || crypto.randomUUID();
 localStorage.setItem('birthdayVisitorId', visitorId);
 const hearted = new Set(JSON.parse(localStorage.getItem('heartedBirthdayWishes') || '[]'));
-const galleryCodeHash = '24e4762ee5def527869d188dbccaac88424bcac95b9efce7765b1bc5bcba30b3';
-const galleryPasscodeValue = '15091974';
-const galleryPromptCooldownMs = 30_000;
-let lastGalleryPromptAt = 0;
 const guestbookEnabled = Boolean(supabaseClient);
 const notificationsEnabled = () => 'Notification' in window && Notification.permission === 'granted';
 const showBrowserNotification = (message) => {
@@ -21,7 +17,7 @@ const showBrowserNotification = (message) => {
   });
 };
 
-const target = new Date(new Date().getFullYear(), 8, 26);
+const target = new Date(new Date().getFullYear(), 11, 13);
 if (target < new Date()) target.setFullYear(target.getFullYear() + 1);
 function tick() { const remaining = Math.max(0, target - new Date()); [['days', 864e5], ['hours', 36e5], ['minutes', 6e4], ['seconds', 1e3]].forEach(([id, unit], index) => { const value = index ? Math.floor(remaining / unit) % [24, 60, 60][index - 1] : Math.floor(remaining / unit); $(`#${id}`).textContent = String(value).padStart(2, '0'); }); }
 tick();
@@ -129,13 +125,6 @@ async function addHeart(wishId, button) {
   button.disabled = false;
 }
 function confetti() { const colors = ['var(--color-orange)', 'var(--color-white)', 'var(--color-orange-hover)']; for (let index = 0; index < 70; index += 1) { const piece = document.createElement('i'); piece.className = 'confetti'; piece.style.left = `${Math.random() * 100}vw`; piece.style.setProperty('--drift', `${Math.random() * 16 - 8}vw`); piece.style.background = colors[index % colors.length]; piece.style.animationDelay = `${Math.random() * .3}s`; $('.confetti-layer').append(piece); setTimeout(() => piece.remove(), 1000); } }
-async function hash(value) { const bytes = new TextEncoder().encode(value); const digest = await crypto.subtle.digest('SHA-256', bytes); return [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join(''); }
-function openGalleryViewer(tile) { const image = $('img', tile); const viewer = $('#galleryViewer'); $('#galleryViewerImage').src = image.currentSrc || image.src; $('#galleryViewerImage').alt = image.alt; $('#galleryViewerCaption').textContent = $('figcaption', tile).textContent; viewer.showModal(); }
-function setUpGalleryViewer() { document.querySelectorAll('#bentoGrid .bento-tile').forEach((tile) => { if (tile.dataset.viewerBound) return; tile.dataset.viewerBound = 'true'; tile.tabIndex = 0; tile.setAttribute('role', 'button'); tile.setAttribute('aria-label', `View photo: ${$('figcaption', tile).textContent}`); tile.addEventListener('click', () => openGalleryViewer(tile)); tile.addEventListener('keydown', (event) => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openGalleryViewer(tile); } }); }); }
-function unlockGallery() { const grid = $('#bentoGrid'); if (!grid.children.length) grid.append($('#galleryTemplate').content.cloneNode(true)); setUpGalleryViewer(); grid.hidden = false; $('#galleryGate').hidden = true; sessionStorage.setItem('birthdayGalleryUnlocked', 'true'); const prompt = $('#exitPrompt'); if (prompt && prompt.open) prompt.close(); }
-if (sessionStorage.getItem('birthdayGalleryUnlocked') === 'true') unlockGallery();
-$('#galleryForm').addEventListener('submit', async (event) => { event.preventDefault(); const input = $('#galleryPasscode'); const error = $('#galleryError'); if (await hash(input.value) === galleryCodeHash) { unlockGallery(); return; } error.textContent = 'That passcode is not quite right. Please try again.'; input.select(); });
-
 $('#nameInput').addEventListener('input', (event) => { $('#conversation').innerHTML = `<p class="bot-line">Lovely to meet you, ${event.target.value || 'friend'}! Now, what birthday joy would you like to send?</p>`; });
 $('#wishForm').addEventListener('submit', async (event) => { event.preventDefault(); const submit = $('#wishForm button[type="submit"]'), name = $('#nameInput').value.trim(), message = $('#wishInput').value.trim(); if (!name || !message) return; submit.disabled = true; submit.textContent = 'Adding your wish…'; let audioPath = null; try { if (!supabaseClient) { throw new Error('Guestbook is unavailable.'); } if (voiceBlob) { audioPath = `${crypto.randomUUID()}.webm`; const { error } = await supabaseClient.storage.from('birthday-voices').upload(audioPath, voiceBlob, { contentType: 'audio/webm', upsert: false }); if (error) throw error; } const { error } = await supabaseClient.from('birthday_wishes').insert({ name, message, audio_path: audioPath }); if (error) throw error; await loadWishes(true); $('#wishForm').reset(); voiceBlob = null; $('#voicePreview').hidden = true; $('#recordButton').textContent = '◉ Add a voice note'; $('#conversation').innerHTML = '<p class="bot-line">Your wish is on the wall. Thank you for being part of my day!</p>'; confetti(); $('#giftPrompt').showModal(); } catch (error) { console.error(error); $('#conversation').innerHTML = '<p class="bot-line">I could not save that yet. Please try again after the guestbook setup is complete.</p>'; } finally { submit.disabled = false; submit.innerHTML = 'Add to card <span>↗</span>'; } });
 $('#recordButton').onclick = async () => { if (!navigator.mediaDevices) return alert('Voice recording is not supported in this browser.'); if (recorder?.state === 'recording') { recorder.stop(); return; } try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); recordChunks = []; recorder = new MediaRecorder(stream); recorder.ondataavailable = (event) => recordChunks.push(event.data); recorder.onstop = () => { voiceBlob = new Blob(recordChunks, { type: 'audio/webm' }); const preview = $('#voicePreview'); preview.src = URL.createObjectURL(voiceBlob); preview.hidden = false; $('#recordButton').textContent = '◉ Voice note attached'; $('#recordButton').classList.remove('recording'); stream.getTracks().forEach((track) => track.stop()); }; recorder.start(); $('#recordButton').textContent = '■ Stop recording'; $('#recordButton').classList.add('recording'); } catch { alert('Please allow microphone access to add a voice note.'); } };
@@ -164,52 +153,6 @@ if (enableNotificationsButton) {
   });
 }
 $('#dismissGiftPrompt').onclick = () => $('#giftPrompt').close();
-$('#closeGalleryViewer').onclick = () => $('#galleryViewer').close();
-$('#galleryViewer').addEventListener('click', (event) => { if (event.target === $('#galleryViewer')) $('#galleryViewer').close(); });
-const revealPasscode = () => {
-  const reveal = $('#passcodeReveal');
-  const value = $('#passcodeValue');
-  if (!reveal || !value) return;
-  value.textContent = galleryPasscodeValue;
-  reveal.hidden = false;
-};
-const startGalleryPromptCooldown = () => {
-  lastGalleryPromptAt = Date.now();
-};
-const showExitPrompt = () => {
-  const prompt = $('#exitPrompt');
-  const galleryUnlocked = sessionStorage.getItem('birthdayGalleryUnlocked') === 'true';
-  const now = Date.now();
-  if (galleryUnlocked || prompt.open) return;
-  if (lastGalleryPromptAt && now - lastGalleryPromptAt < galleryPromptCooldownMs) return;
-  prompt.showModal();
-};
-$('#galleryPasscode').addEventListener('pointerdown', showExitPrompt);
-$('#galleryPasscode').addEventListener('focus', showExitPrompt);
-$('#exitPrompt').addEventListener('click', (event) => {
-  if (event.target === $('#exitPrompt')) {
-    $('#exitPrompt').close();
-    $('#galleryPasscode').blur();
-  }
-});
-$('#exitPrompt').addEventListener('close', () => {
-  $('#galleryPasscode').blur();
-});
-$('#stayOnPage').onclick = () => {
-  revealPasscode();
-};
-$('#copyPasscodeFromPrompt').onclick = async () => {
-  try {
-    await navigator.clipboard.writeText(galleryPasscodeValue);
-    startGalleryPromptCooldown();
-    const copyButton = $('#copyPasscodeFromPrompt');
-    const original = copyButton.textContent;
-    copyButton.textContent = '✓';
-    setTimeout(() => { copyButton.textContent = original; }, 1200);
-  } catch (error) {
-    console.error(error);
-  }
-};
 new IntersectionObserver(([entry]) => { if (entry.isIntersecting) loadWishes(); }, { rootMargin: '360px' }).observe($('#wishSentinel'));
 if (supabaseClient) {
   supabaseClient.channel('birthday-live-updates').on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'birthday_wishes' }, () => loadWishes(true)).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'birthday_reactions' }, () => loadWishes(true)).on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'birthday_comments' }, () => {

@@ -1,0 +1,29 @@
+{
+  "celebrantName": "Rejoice",
+  "birthdayGreeting": "Happy Birthday, Rejoice!",
+  "introMessages": [
+    "Today is all about you, Rejoice.",
+    "Another year of stories, growth, and beautiful moments.",
+    "Let's celebrate the amazing person you are becoming."
+  ],
+  "chatboxMessages": [
+    "Hey Rejoice! You made it.",
+    "I heard there is a birthday here today...",
+    "Make a wish. This year is yours."
+  ],
+  "littleMessage": "Never stop believing in yourself. Your journey doesn't have to look like anyone else's. Keep growing, keep showing up, keep chasing your dreams, and trust that every little step is taking you somewhere beautiful.",
+  "birthdayIdeas": [
+    "Make a wish and blow out the candles.",
+    "Cut the cake with the people you love.",
+    "Take a photo you will smile at years from now."
+  ],
+  "specialWishes": [
+    "May this year bring you peace, laughter, and rooms full of people who love you.",
+    "May your work feel meaningful and your rest feel earned.",
+    "May you keep becoming everything you hope to be."
+  ],
+  "profileImage": "nomy-birthday.jpg",
+  "finalBirthdayMessage": "Here is to another year of light, laughter, and beautiful moments. Happy birthday, Rejoice!",
+  "enterButtonLabel": "Enter Website",
+  "replayLabel": "Replay intro"
+}

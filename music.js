@@ -86,17 +86,16 @@ if (!musicAudio) {
     updateToggleState();
   });
 
-  document.addEventListener('pointerdown', () => {
-    if (musicAudio.paused) {
-      startMusic();
+  const introActive = () => document.documentElement.classList.contains('intro-pending') || document.documentElement.classList.contains('intro-active');
+  const startOnGesture = () => {
+    if (introActive()) {
+      window.addEventListener('birthday:intro-complete', () => { if (musicAudio.paused) startMusic(); }, { once: true });
+      return;
     }
-  }, { once: true });
-
-  document.addEventListener('keydown', () => {
-    if (musicAudio.paused) {
-      startMusic();
-    }
-  }, { once: true });
+    if (musicAudio.paused) startMusic();
+  };
+  document.addEventListener('pointerdown', startOnGesture, { once: true });
+  document.addEventListener('keydown', startOnGesture, { once: true });
 
   window.addEventListener('load', () => {
     const state = readMusicState();

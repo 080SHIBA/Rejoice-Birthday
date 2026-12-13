@@ -1,21 +1,21 @@
-/* Hallmark · token system · custom midnight ember */
+﻿/* Hallmark A� token system A� custom birthday purple */
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Pacifico&display=swap');
 
 :root {
-  --color-bg: oklch(15% 0.006 47);
-  --color-surface: oklch(18% 0.006 47);
-  --color-card: oklch(22% 0.006 47);
-  --color-card-raised: oklch(26% 0.006 47);
-  --color-orange: oklch(65% 0.22 47);
-  --color-orange-hover: oklch(73% 0.19 58);
-  --color-white: oklch(100% 0.006 47);
-  --color-muted: oklch(78% 0.006 47);
-  --color-faint: oklch(57% 0.006 47);
-  --color-rule: oklch(100% 0.006 47 / 8%);
-  --color-shadow: oklch(0% 0.006 47 / 42%);
-  --color-focus: oklch(77% 0.17 63);
-  --color-accent-ink: oklch(15% 0.006 47);
-  --color-orange-glow: oklch(65% 0.22 47 / 22%);
+  --color-bg: #8854D0;
+  --color-surface: #7946c2;
+  --color-card: #6b39b0;
+  --color-card-raised: #7d4dc4;
+  --color-orange: #FD79A8;
+  --color-orange-hover: #ff9fc2;
+  --color-white: #ffffff;
+  --color-muted: #f0e6fa;
+  --color-faint: #dccced;
+  --color-rule: rgba(255, 255, 255, 0.14);
+  --color-shadow: rgba(33, 10, 58, 0.35);
+  --color-focus: #ffd1e3;
+  --color-accent-ink: #4a1f66;
+  --color-orange-glow: rgba(253, 121, 168, 0.28);
   --font-display: 'Manrope', sans-serif;
   --font-body: 'DM Sans', sans-serif;
   --font-script: 'Pacifico', cursive;
