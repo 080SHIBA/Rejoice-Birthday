@@ -332,7 +332,7 @@ function buildTimeline(cfg){
 
   // 7. Balloons/confetti burst
   const s7 = show('balloons', 6, 'Celebration');
-  tl.to('.ob-balloon', { y: () => -(window.innerHeight + 220), x: () => gsap.utils.random(-40,40), rotation: () => gsap.utils.random(-15,15), stagger: 0.08, duration: 3.2, ease: 'sine.out' }, '<');
+  tl.to('.ob-balloon', { y: () => -(window.innerHeight + 220), x: () => gsap.utils.random(-40,40), rotation: () => gsap.utils.random(-15,15), stagger: 0.08, duration: 12, ease: 'sine.out' }, '<');
   tl.to('#obConfetti i', { opacity: 1, y: () => window.innerHeight * 0.75, x: () => gsap.utils.random(-120,120), rotation: () => gsap.utils.random(-260,260), stagger: { each: 0.02, from: 'random' }, duration: 2.2, ease: 'power1.out' }, '<');
   hide(s7, 0.6);
 

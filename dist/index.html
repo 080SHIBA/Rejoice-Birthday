@@ -8,10 +8,10 @@
 (function(){try{var p=new URLSearchParams(location.search);var force=p.get('intro')==='1'||location.hash==='#intro';var done=sessionStorage.getItem('birthdayOnboardingComplete')==='v1';if(force||!done){document.documentElement.classList.add('intro-pending');window.__birthdayIntroBoot={shouldShow:true,force:!!force};}else{window.__birthdayIntroBoot={shouldShow:false,force:!!force};}}catch(e){document.documentElement.classList.add('intro-pending');window.__birthdayIntroBoot={shouldShow:true,force:false,error:true};}})();
   </script>
   <style>#birthdayOnboarding{display:none}html.intro-pending #birthdayOnboarding{display:grid;position:fixed;inset:0;z-index:9999;background:#8854D0}html.intro-pending body,html.intro-active body{overflow:hidden}</style>
-  <script type="module" crossorigin src="/assets/main-lcoE-mT6.js"></script>
+  <script type="module" crossorigin src="/assets/main-Cfxu_dvQ.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/music-BzExemV4.js">
   <link rel="stylesheet" crossorigin href="/assets/music-C4uP1TB2.css">
-  <link rel="stylesheet" crossorigin href="/assets/main-D47QrQuT.css">
+  <link rel="stylesheet" crossorigin href="/assets/main-CwHHorCt.css">
 </head>
 <body>
   <div class="ambient-gradient" aria-hidden="true"></div><div class="confetti-layer" aria-hidden="true"></div><div class="particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="balloons" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
@@ -60,6 +60,10 @@
           <path class="mouth" d="M40 72 C48 86 72 86 80 72" />
         </svg>
         <p class="ob-name" id="obSmileyName">Rejoice</p>
+      </section>
+      <section class="ob-scene" data-scene="balloons">
+        <p class="ob-kicker">A little celebration</p>
+        <p class="ob-wish">Let the balloons fly.</p>
       </section>
       <section class="ob-scene" data-scene="portrait">
         <p class="ob-kicker">The celebrant</p>
